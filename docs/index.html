@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>소리 · 음성 대화</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f1f6f6;color:#173943;font:16px/1.65 system-ui,sans-serif}main{width:min(90%,440px);padding:36px;border-radius:28px;background:white;box-shadow:0 16px 65px #19363710}h1{margin:0;font-size:30px}p{word-break:keep-all}strong{color:#107765}button{background:#163947;color:white;font:inherit;cursor:pointer;padding:12px 24px;border:0;border-radius:16px}input{width:100%;padding:12px;border:1px solid #cadbdd;border-radius:12px;margin-bottom:12px;font-size:16px}
+</style>
+<main>
+<strong>소리 · 한국어 음성 대화</strong>
+<h1>시연 서버 연결</h1>
+<p id="status" role="status">공유받은 링크를 붙여 넣어 주세요.</p>
+<form><input type="password" aria-label="초대 링크" placeholder="전체 초대 링크" autocomplete="off" required><button>접속하기</button></form>
+</main>
+<script>
+const statusBox=document.querySelector('#status');
+const form=document.querySelector('form');
+const field=document.querySelector('input');
+let timer;
+async function connect(){
+ clearTimeout(timer);
+ const key=location.hash.slice(1);
+ if(!/^[a-f0-9]{64}$/.test(key)){form.hidden=false;return}
+ form.hidden=true;
+ statusBox.textContent='최신 주소를 확인하고 있어요…';
+ try{
+  const r=await fetch('./live.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw Error();
+  const {iv,body}=await r.json();
+  const decode=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+  const secret=await crypto.subtle.importKey('raw',Uint8Array.from(key.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(iv)},secret,decode(body));
+  const address=new TextDecoder().decode(data);
+  if(!/^https:\/\/[a-z0-9-]+\.(?:a\.)?(?:free\.)?pinggy\.(?:net|link|online|pro|host|site)\/demo\/[0-9a-f]{36}$/.test(address))throw Error();
+  location.replace(address);
+ }catch(error){
+  if(error.name==='OperationError'){form.hidden=false;statusBox.textContent='초대 링크를 다시 확인해 주세요.';return}
+  statusBox.textContent='서버 준비 중입니다. 10초 후 다시 연결합니다.';
+  timer=setTimeout(connect,10000);
+ }
+}
+form.onsubmit=e=>{e.preventDefault();location.hash=field.value.trim().split('#').pop();field.value='';connect()};
+window.onhashchange=connect;connect();
+</script></html>
