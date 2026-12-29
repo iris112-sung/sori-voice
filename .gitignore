@@ -1,0 +1,9 @@
+/work/
+*.gguf
+*.onnx
+*.bin
+*.log
+*.wav
+.env*
+__pycache__/
+node_modules/
