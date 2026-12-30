@@ -2,6 +2,27 @@
 
 Windows PC에서 Qwen3 14B, Whisper, Supertonic 3을 실행합니다. 휴대폰과 PC 브라우저는 음성과 텍스트를 서버에 보내고 답변을 문장 단위로 재생합니다.
 
+## 사용 화면
+
+![PC 첫 화면. 왼쪽에는 말하기 시작 버튼이 있고 오른쪽에는 대화 기록과 메시지 입력창이 있습니다.](assets/screenshots/desktop.jpg)
+
+**말하기 시작**을 누르거나 대화 기록 아래에 질문을 입력하세요. 소리가 답변을 읽는 동안 마이크를 눌러 끼어들 수 있습니다. 이전 답변은 **다시 듣기**로 재생하세요.
+
+![고양이 이름을 묻자 소리가 솜이와 별이를 추천하고 음성으로 답하는 모습](assets/screenshots/conversation.jpg)
+
+### 음성 설정과 모바일 대화
+
+| 음성 설정 | 모바일 입력 |
+| :--- | :--- |
+| <img src="assets/screenshots/voice-controls.png" width="340" alt="연속 대화, 말끝 대기 시간, 목소리, 재생 속도 설정"> | <img src="assets/screenshots/mobile.jpg" width="270" alt="휴대폰에서 전송 전 수정을 켜고 간식 추천을 요청하는 화면"> |
+| **연속 대화**를 켜면 답변이 끝날 때마다 마이크가 다시 켜집니다. 말끝 대기 시간은 문장을 마친 뒤 몇 초 후에 전송할지 정합니다. | **전송 전 수정**을 켜면 인식한 문장이 입력창에 표시됩니다. 내용을 확인한 뒤 **전송**을 누르세요. |
+
+### 초대 링크로 접속하기
+
+[시연 서버 연결 페이지](https://iris112-sung.github.io/sori-voice/)에서 공유받은 초대 링크를 붙여 넣고 **접속하기**를 누르세요. 전체 링크를 직접 열면 이 단계를 건너뜁니다.
+
+<img src="assets/screenshots/invite.png" width="420" alt="전체 초대 링크 입력란과 접속하기 버튼">
+
 ## 실행 환경
 
 Windows x64에 Node.js 24, OpenSSH Client와 NVIDIA CUDA 호환 드라이버를 준비하세요. 시연 환경은 RTX A4000 16GB입니다. 저장소 루트에 work 폴더를 만들고 아래 파일을 배치합니다. 모델과 실행 파일은 각각의 배포처에서 받아야 합니다.
